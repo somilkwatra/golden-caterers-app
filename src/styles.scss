@@ -1,0 +1,268 @@
+/* Global styles - "gold on black" catering brand theme for The Golden Caterers */
+
+:root {
+  --gc-bg: #0b0b0d;
+  --gc-bg-alt: #131113;
+  --gc-surface: #18161a;
+  --gc-surface-2: #201d22;
+  --gc-gold: #d4af37;
+  --gc-gold-light: #f1d488;
+  --gc-gold-dim: rgba(212, 175, 55, 0.35);
+  --gc-cream: #f3e9d2;
+  --gc-cream-dim: #e8ddc0;
+  --gc-cream-muted: #b9ad92;
+  --gc-border: rgba(212, 175, 55, 0.28);
+  --gc-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --gc-glow: 0 0 0 1px rgba(212, 175, 55, 0.4), 0 8px 24px rgba(212, 175, 55, 0.18);
+  --gc-radius-sm: 8px;
+  --gc-radius: 16px;
+  --gc-radius-lg: 22px;
+  --font-display: 'Playfair Display', 'Georgia', serif;
+  --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --gc-danger: #e2685a;
+  --gc-success: #6fbf8b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--gc-cream);
+  background: radial-gradient(circle at 15% -10%, #201a10 0%, transparent 45%),
+    radial-gradient(circle at 110% 10%, #1a140a 0%, transparent 40%), var(--gc-bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--gc-gold-light);
+  margin: 0 0 0.5em;
+  letter-spacing: 0.01em;
+}
+
+p {
+  margin: 0 0 1em;
+  line-height: 1.6;
+  color: var(--gc-cream-dim);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--gc-gold);
+  color: #1a1a1a;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--gc-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gc-gold-dim);
+  border-radius: 8px;
+}
+
+/* ---------- Shared layout / utility classes ---------- */
+
+.gc-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.gc-card {
+  background: linear-gradient(160deg, var(--gc-surface) 0%, var(--gc-bg-alt) 100%);
+  border: 1px solid var(--gc-border);
+  border-radius: var(--gc-radius);
+  box-shadow: var(--gc-shadow);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.gc-card--hover:hover,
+.gc-card--hover:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--gc-gold);
+  box-shadow: var(--gc-glow), var(--gc-shadow);
+}
+
+.gc-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--gc-gold);
+}
+
+/* Buttons */
+.gc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--gc-gold-dim);
+  background: transparent;
+  color: var(--gc-cream);
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, border-color 180ms ease,
+    opacity 180ms ease;
+  text-decoration: none;
+}
+
+.gc-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--gc-gold);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.22);
+}
+
+.gc-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.gc-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.gc-btn--primary {
+  background: linear-gradient(135deg, var(--gc-gold) 0%, #b8892a 100%);
+  border-color: transparent;
+  color: #1a1409;
+  font-weight: 600;
+}
+
+.gc-btn--primary:hover:not(:disabled) {
+  box-shadow: 0 10px 26px rgba(212, 175, 55, 0.38);
+}
+
+.gc-btn--ghost {
+  border-color: transparent;
+  color: var(--gc-cream-muted);
+}
+
+.gc-btn--ghost:hover:not(:disabled) {
+  color: var(--gc-danger);
+  border-color: rgba(226, 104, 90, 0.4);
+}
+
+/* Form controls */
+.gc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.gc-field label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--gc-gold-light);
+  letter-spacing: 0.02em;
+}
+
+.gc-input,
+.gc-textarea,
+.gc-select {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: var(--gc-radius-sm);
+  padding: 0.75rem 0.9rem;
+  color: var(--gc-cream);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+  width: 100%;
+}
+
+.gc-input::placeholder,
+.gc-textarea::placeholder {
+  color: rgba(243, 233, 210, 0.35);
+}
+
+.gc-input:focus,
+.gc-textarea:focus,
+.gc-select:focus {
+  border-color: var(--gc-gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+.gc-input.ng-invalid.ng-touched,
+.gc-textarea.ng-invalid.ng-touched {
+  border-color: var(--gc-danger);
+}
+
+.gc-error {
+  color: var(--gc-danger);
+  font-size: 0.78rem;
+}
+
+.gc-hint {
+  color: var(--gc-cream-muted);
+  font-size: 0.78rem;
+}
+
+/* Stagger utility - apply .gc-stagger-item with [style.--i]="index" */
+.gc-stagger-item {
+  opacity: 0;
+  animation: gcFadeUp 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@keyframes gcFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gcFadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gcFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}

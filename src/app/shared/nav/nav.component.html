@@ -1,0 +1,27 @@
+<header class="nav">
+  <div class="nav__inner">
+    <a routerLink="/" class="nav__brand" (click)="closeMenu()">
+      <img src="assets/logo.jpg" alt="The Golden Caterers logo" class="nav__logo" />
+      <span class="nav__brand-text">{{ business.name }}</span>
+    </a>
+
+    <button
+      type="button"
+      class="nav__toggle"
+      [class.nav__toggle--open]="menuOpen"
+      (click)="toggleMenu()"
+      aria-label="Toggle navigation menu"
+      [attr.aria-expanded]="menuOpen"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav__links" [class.nav__links--open]="menuOpen">
+      <a routerLink="/" routerLinkActive="nav__link--active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
+      <a routerLink="/menu" routerLinkActive="nav__link--active" (click)="closeMenu()">Menu Builder</a>
+      <a routerLink="/invoice" routerLinkActive="nav__link--active" (click)="closeMenu()">Invoice Generator</a>
+    </nav>
+  </div>
+</header>

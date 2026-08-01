@@ -1,0 +1,172 @@
+<section class="gc-page">
+  <p class="gc-eyebrow">Function &amp; Event Planning</p>
+  <h1>Menu Builder</h1>
+  <p class="mb-intro">
+    Fill in the event details, then build your own meals and sections with your own items. Use the suggestions panel
+    on any item row for a quick pick, or just type freely.
+  </p>
+
+  <form [formGroup]="form" class="gc-card mb-form">
+    <div class="mb-form__grid">
+      <div class="gc-field">
+        <label for="customerName">Customer Name</label>
+        <input id="customerName" class="gc-input" type="text" formControlName="customerName" placeholder="e.g. Rakesh Sharma" />
+        @if (form.controls.customerName.invalid && form.controls.customerName.touched) {
+          <span class="gc-error">Customer name is required.</span>
+        }
+      </div>
+
+      <div class="gc-field">
+        <label for="venue">Venue / Palace</label>
+        <input id="venue" class="gc-input" type="text" formControlName="venue" placeholder="e.g. Golden Palace Lawns" />
+        @if (form.controls.venue.invalid && form.controls.venue.touched) {
+          <span class="gc-error">Venue is required.</span>
+        }
+      </div>
+
+      <div class="gc-field">
+        <label for="programDate">Program Date</label>
+        <input id="programDate" class="gc-input" type="date" formControlName="programDate" />
+        @if (form.controls.programDate.invalid && form.controls.programDate.touched) {
+          <span class="gc-error">Program date is required.</span>
+        }
+      </div>
+    </div>
+  </form>
+
+  <div class="mb-meals-header">
+    <h2>Meals</h2>
+    <div class="mb-quick-chips">
+      @for (preset of mealPresets; track preset) {
+        <button type="button" class="mb-quick-chip" (click)="addMeal(preset)">+ {{ preset }}</button>
+      }
+      <button type="button" class="gc-btn" (click)="addMeal()">+ Add Meal</button>
+    </div>
+  </div>
+
+  @if (meals.controls.length === 0) {
+    <p class="mb-status">No meals yet &mdash; add one above (e.g. Breakfast, Lunch, Dinner, or any name you like).</p>
+  }
+
+  @for (meal of meals.controls; track meal; let mi = $index) {
+    <div class="gc-card mb-meal" [style.--i]="mi" [@rowAnimation]>
+      <div class="mb-meal__head" [formGroup]="meal">
+        <div class="gc-field mb-meal__name">
+          <label [for]="'meal-name-' + mi">Meal Name</label>
+          <input [id]="'meal-name-' + mi" class="gc-input" type="text" formControlName="name" placeholder="e.g. Breakfast" />
+        </div>
+        <div class="gc-field mb-meal__persons">
+          <label [for]="'meal-persons-' + mi">Persons</label>
+          <input [id]="'meal-persons-' + mi" class="gc-input" type="number" min="0" formControlName="persons" placeholder="e.g. 100" />
+        </div>
+        <div class="gc-field mb-meal__price">
+          <label [for]="'meal-price-' + mi">Price (₹, optional)</label>
+          <input [id]="'meal-price-' + mi" class="gc-input" type="number" min="0" formControlName="price" placeholder="e.g. 25000" />
+        </div>
+        <button type="button" class="gc-btn gc-btn--ghost mb-meal__remove" (click)="removeMeal(mi)" aria-label="Remove meal">
+          🗑 Remove Meal
+        </button>
+      </div>
+
+      @for (section of sectionsOf(meal).controls; track section; let si = $index) {
+        <div class="mb-section" [formGroup]="section" [@rowAnimation]>
+          @if (si > 0) {
+            <div class="mb-section__head">
+              <div class="gc-field mb-section__name">
+                <label [for]="'section-name-' + mi + '-' + si">Section Name</label>
+                <input
+                  [id]="'section-name-' + mi + '-' + si"
+                  class="gc-input"
+                  type="text"
+                  formControlName="name"
+                  placeholder="e.g. Chaat Counter"
+                />
+              </div>
+              <button
+                type="button"
+                class="gc-btn gc-btn--ghost mb-section__remove"
+                (click)="removeSection(meal, si)"
+                aria-label="Remove section"
+              >
+                × Remove Section
+              </button>
+            </div>
+          }
+
+          <div class="mb-item-chips">
+            @for (item of section.controls.items.value; track item; let ii = $index) {
+              <span class="mb-item-chip" [@chipAnimation]>
+                {{ item }}
+                <button type="button" (click)="removeItem(section, ii)" aria-label="Remove item">×</button>
+              </span>
+            }
+          </div>
+
+          <div class="mb-item-add">
+            <input
+              #itemInput
+              class="gc-input"
+              type="text"
+              placeholder="Type an item and press Enter"
+              (keyup.enter)="addItem(section, itemInput.value); itemInput.value = ''"
+            />
+            <button type="button" class="gc-btn" (click)="addItem(section, itemInput.value); itemInput.value = ''">Add</button>
+            <button
+              type="button"
+              class="gc-btn gc-btn--ghost mb-suggest-toggle"
+              (click)="toggleSuggestions(suggestionsKey(mi, si))"
+            >
+              {{ openSuggestionsFor === suggestionsKey(mi, si) ? 'Hide Suggestions' : 'Suggestions' }}
+            </button>
+          </div>
+
+          @if (openSuggestionsFor === suggestionsKey(mi, si)) {
+            <div class="mb-suggestions">
+              @if (loading) {
+                <p class="mb-status">Loading suggestions&hellip;</p>
+              } @else if (loadError) {
+                <p class="mb-status mb-status--error">Could not load suggestions.</p>
+              } @else {
+                @for (category of categories; track category.id) {
+                  <div class="mb-suggestions__group">
+                    <p class="mb-suggestions__group-title">{{ category.name }}</p>
+                    <div class="mb-suggestions__chips">
+                      @for (item of category.items; track item.id) {
+                        <button type="button" class="mb-chip" (click)="pickSuggestion(section, item.name)">
+                          <span>{{ item.name }}</span>
+                        </button>
+                      }
+                    </div>
+                  </div>
+                }
+              }
+            </div>
+          }
+        </div>
+      }
+
+      <button type="button" class="gc-btn mb-meal__add-section" (click)="addSection(meal)">+ Add Section</button>
+    </div>
+  }
+
+  <div class="mb-footer gc-card">
+    <div class="mb-footer__count">
+      <strong>{{ totalItemCount }}</strong> item{{ totalItemCount === 1 ? '' : 's' }} across
+      <strong>{{ meals.controls.length }}</strong> meal{{ meals.controls.length === 1 ? '' : 's' }}
+    </div>
+    <div class="mb-footer__action">
+      @if (!canGenerate && !generating) {
+        <span class="gc-hint">
+          @if (form.invalid) {
+            Fill in customer name, venue and date to continue.
+          } @else if (totalItemCount === 0) {
+            Add at least one item to a meal to continue.
+          }
+        </span>
+      }
+      <button type="button" class="gc-btn gc-btn--primary" [disabled]="!canGenerate" (click)="downloadMenuPdf()">
+        {{ generating ? 'Generating…' : 'Download Menu PDF' }}
+      </button>
+    </div>
+  </div>
+</section>

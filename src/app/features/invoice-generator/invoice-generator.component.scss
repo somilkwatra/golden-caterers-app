@@ -1,0 +1,114 @@
+.ig-intro {
+  max-width: 40rem;
+  margin-bottom: 1.5rem;
+}
+
+.ig-panel {
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.ig-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.ig-panel__title {
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
+}
+
+.ig-panel__header .ig-panel__title {
+  margin: 0;
+}
+
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 1.5rem;
+}
+
+.ig-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ig-item {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 1rem;
+  align-items: start;
+  padding: 0.75rem;
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: var(--gc-radius-sm);
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.ig-item .gc-field {
+  margin-bottom: 0;
+}
+
+.ig-item__remove {
+  align-self: center;
+  margin-top: 1.4rem;
+  background: none;
+  border: 1px solid rgba(226, 104, 90, 0.3);
+  color: var(--gc-danger);
+  border-radius: var(--gc-radius-sm);
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.ig-item__remove:hover {
+  background: rgba(226, 104, 90, 0.14);
+  transform: translateY(-1px);
+}
+
+.ig-total {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--gc-border);
+  font-size: 1rem;
+  color: var(--gc-cream-dim);
+
+  strong {
+    font-size: 1.4rem;
+    color: var(--gc-gold);
+    font-family: var(--font-display);
+  }
+}
+
+.ig-footer {
+  position: sticky;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.1rem 1.5rem;
+  background: rgba(19, 17, 19, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 640px) {
+  .ig-item {
+    grid-template-columns: 1fr;
+  }
+
+  .ig-item__remove {
+    margin-top: 0;
+    justify-self: flex-end;
+  }
+}

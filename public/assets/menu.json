@@ -1,0 +1,88 @@
+[
+  {
+    "id": "drinks",
+    "name": "Welcome Drinks",
+    "items": [
+      { "id": "mineral-water", "name": "Mineral Water & RO Water" },
+      { "id": "hot-coffee", "name": "Hot Coffee" },
+      { "id": "cold-drink", "name": "Cold Drink" }
+    ]
+  },
+  {
+    "id": "snacks",
+    "name": "Snacks",
+    "maxSelect": 8,
+    "items": [
+      { "id": "manchurian", "name": "Manchurian" },
+      { "id": "spring-roll", "name": "Spring Roll" },
+      { "id": "french-fries", "name": "French Fries" },
+      { "id": "chilli-potato", "name": "Chilli Potato" },
+      { "id": "chilli-paneer", "name": "Chilli Paneer" },
+      { "id": "chilli-mushroom", "name": "Chilli Mushroom" },
+      { "id": "haryali-kebab", "name": "Haryali Kebab" },
+      { "id": "dahi-kebab", "name": "Dahi Kebab" },
+      { "id": "chilli-chaap", "name": "Chilli Chaap" },
+      { "id": "potato-balls", "name": "Potato Balls" }
+    ]
+  },
+  {
+    "id": "chaat",
+    "name": "Chaat Corner",
+    "items": [
+      { "id": "gol-gappe", "name": "Gol Gappe" },
+      { "id": "dahi-bhalla-papri", "name": "Dahi Bhalla Papri" },
+      { "id": "tikki", "name": "Tikki" },
+      { "id": "cheela", "name": "Cheela" },
+      { "id": "chawmein", "name": "Chawmein" },
+      { "id": "pav-bhaji", "name": "Pav Bhaji" },
+      { "id": "matar-kulcha", "name": "Matar Kulcha" },
+      { "id": "english-chaat", "name": "English Chaat" }
+    ]
+  },
+  {
+    "id": "main-course",
+    "name": "Main Course",
+    "items": [
+      { "id": "dal-makhani", "name": "Dal Makhani" },
+      { "id": "shahi-paneer", "name": "Shahi Paneer" },
+      { "id": "paneer-butter-masala", "name": "Paneer Butter Masala" },
+      { "id": "amritsari-chole", "name": "Amritsari Chole" },
+      { "id": "dal-fry", "name": "Dal Fry" },
+      { "id": "aloo-gobhi", "name": "Aloo Gobhi" },
+      { "id": "matar-mushroom", "name": "Matar Mushroom" },
+      { "id": "tawa-chaap", "name": "Tawa Chaap" },
+      { "id": "boondi-raita", "name": "Boondi Raita" }
+    ]
+  },
+  {
+    "id": "breads",
+    "name": "Breads",
+    "items": [
+      { "id": "naan", "name": "Naan" },
+      { "id": "missi-roti", "name": "Missi Roti" },
+      { "id": "poori", "name": "Poori" },
+      { "id": "tawa-roti", "name": "Tawa Roti" }
+    ]
+  },
+  {
+    "id": "sweets",
+    "name": "Sweets",
+    "items": [
+      { "id": "gulab-jamun", "name": "Gulab Jamun" },
+      { "id": "gajar-halwa", "name": "Gajar Halwa" },
+      { "id": "moong-dal-halwa", "name": "Moong Dal Halwa" },
+      { "id": "ice-cream", "name": "Ice Cream" },
+      { "id": "stick-kulfi", "name": "Stick Kulfi" },
+      { "id": "desi-ghee-jalebi", "name": "Desi Ghee Jalebi" }
+    ]
+  },
+  {
+    "id": "extras",
+    "name": "Extras",
+    "items": [
+      { "id": "rajasthani-ladoo", "name": "Rajasthani Ladoo" },
+      { "id": "meethi-mathri", "name": "Meethi Mathri" },
+      { "id": "namkeen-mathri", "name": "Namkeen Mathri" }
+    ]
+  }
+]

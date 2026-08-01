@@ -1,0 +1,34 @@
+<section class="hero">
+  <div class="hero__glow"></div>
+  <img src="assets/logo.jpg" alt="The Golden Caterers logo" class="hero__logo" />
+  <p class="gc-eyebrow">Welcome to</p>
+  <h1 class="hero__title">{{ business.name }}</h1>
+  <p class="hero__tagline">{{ business.tagline }}</p>
+</section>
+
+<section class="gc-page cards">
+  @for (card of navCards; track card.title; let i = $index) {
+    <a
+      class="nav-card gc-card gc-card--hover gc-stagger-item"
+      [style.--i]="i"
+      [routerLink]="card.link"
+    >
+      <span class="nav-card__icon">{{ card.icon }}</span>
+      <h2 class="nav-card__title">{{ card.title }}</h2>
+      <p class="nav-card__desc">{{ card.description }}</p>
+      <span class="nav-card__cta">{{ card.cta }} &rarr;</span>
+    </a>
+  }
+</section>
+
+<section class="gc-page contact">
+  <div class="contact__card gc-card">
+    <h3>Get in Touch</h3>
+    <p>{{ business.addressLines.join(' ') }}</p>
+    <div class="contact__phones">
+      @for (phone of business.phones; track phone) {
+        <a [href]="'tel:' + phone" class="contact__phone">{{ phone }}</a>
+      }
+    </div>
+  </div>
+</section>

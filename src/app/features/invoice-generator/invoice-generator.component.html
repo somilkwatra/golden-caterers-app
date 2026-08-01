@@ -1,0 +1,79 @@
+<section class="gc-page">
+  <p class="gc-eyebrow">Billing</p>
+  <h1>Invoice Generator</h1>
+  <p class="ig-intro">Fill in the billing details and line items, then download a client-ready invoice PDF.</p>
+
+  <form [formGroup]="form">
+    <div class="gc-card ig-panel">
+      <h2 class="ig-panel__title">Invoice Details</h2>
+      <div class="ig-grid">
+        <div class="gc-field">
+          <label for="invoiceNumber">Invoice Number</label>
+          <input id="invoiceNumber" class="gc-input" type="text" formControlName="invoiceNumber" />
+        </div>
+        <div class="gc-field">
+          <label for="invoiceDate">Invoice Date</label>
+          <input id="invoiceDate" class="gc-input" type="date" formControlName="invoiceDate" />
+        </div>
+      </div>
+    </div>
+
+    <div class="gc-card ig-panel">
+      <h2 class="ig-panel__title">Billed To</h2>
+      <div class="ig-grid">
+        <div class="gc-field">
+          <label for="billedToName">Name</label>
+          <input id="billedToName" class="gc-input" type="text" formControlName="billedToName" placeholder="Client name" />
+          @if (form.controls.billedToName.invalid && form.controls.billedToName.touched) {
+            <span class="gc-error">Client name is required.</span>
+          }
+        </div>
+        <div class="gc-field">
+          <label for="billedToPhone">Phone (optional)</label>
+          <input id="billedToPhone" class="gc-input" type="text" formControlName="billedToPhone" placeholder="e.g. +91 98765 43210" />
+        </div>
+      </div>
+      <div class="gc-field">
+        <label for="billedToAddress">Address (optional)</label>
+        <textarea id="billedToAddress" class="gc-textarea" rows="3" formControlName="billedToAddress" placeholder="Client address"></textarea>
+      </div>
+    </div>
+
+    <div class="gc-card ig-panel">
+      <div class="ig-panel__header">
+        <h2 class="ig-panel__title">Line Items</h2>
+        <button type="button" class="gc-btn" (click)="addItem()">+ Add Item</button>
+      </div>
+
+      <div class="ig-items" formArrayName="items">
+        @for (item of items.controls; track item; let i = $index) {
+          <div class="ig-item" [formGroup]="$any(item)" [@rowAnimation]>
+            <div class="gc-field ig-item__desc">
+              <label [for]="'desc-' + i">Description</label>
+              <input [id]="'desc-' + i" class="gc-input" type="text" formControlName="description" placeholder="e.g. Catering for 150 guests" />
+            </div>
+            <div class="gc-field ig-item__amount">
+              <label [for]="'amount-' + i">Amount (₹)</label>
+              <input [id]="'amount-' + i" class="gc-input" type="number" min="0" formControlName="amount" placeholder="0.00" />
+            </div>
+            <button type="button" class="ig-item__remove" (click)="removeItem(i)" aria-label="Remove item">🗑</button>
+          </div>
+        }
+      </div>
+
+      <div class="ig-total">
+        <span>Total</span>
+        <strong>{{ formattedTotal }}</strong>
+      </div>
+    </div>
+  </form>
+
+  <div class="gc-card ig-footer">
+    @if (!canGenerate && !generating) {
+      <span class="gc-hint">Add the client name and at least one line item with a description and amount to continue.</span>
+    }
+    <button type="button" class="gc-btn gc-btn--primary" [disabled]="!canGenerate" (click)="downloadInvoicePdf()">
+      {{ generating ? 'Generating…' : 'Download Invoice PDF' }}
+    </button>
+  </div>
+</section>
