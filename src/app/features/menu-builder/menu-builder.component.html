@@ -25,11 +25,16 @@
       </div>
 
       <div class="gc-field">
-        <label for="programDate">Program Date</label>
-        <input id="programDate" class="gc-input" type="date" formControlName="programDate" />
-        @if (form.controls.programDate.invalid && form.controls.programDate.touched) {
+        <label for="programStartDate">Program Date {{ form.controls.programEndDate.value ? '(Start)' : '' }}</label>
+        <input id="programStartDate" class="gc-input" type="date" formControlName="programStartDate" />
+        @if (form.controls.programStartDate.invalid && form.controls.programStartDate.touched) {
           <span class="gc-error">Program date is required.</span>
         }
+      </div>
+
+      <div class="gc-field">
+        <label for="programEndDate">End Date <span class="gc-hint">(optional &mdash; multi-day program)</span></label>
+        <input id="programEndDate" class="gc-input" type="date" formControlName="programEndDate" />
       </div>
     </div>
   </form>
@@ -62,6 +67,10 @@
         <div class="gc-field mb-meal__price">
           <label [for]="'meal-price-' + mi">Price (₹, optional)</label>
           <input [id]="'meal-price-' + mi" class="gc-input" type="number" min="0" formControlName="price" placeholder="e.g. 25000" />
+        </div>
+        <div class="gc-field mb-meal__date">
+          <label [for]="'meal-date-' + mi">Meal Date <span class="gc-hint">(optional)</span></label>
+          <input [id]="'meal-date-' + mi" class="gc-input" type="date" formControlName="date" />
         </div>
         <button type="button" class="gc-btn gc-btn--ghost mb-meal__remove" (click)="removeMeal(mi)" aria-label="Remove meal">
           🗑 Remove Meal
@@ -167,6 +176,13 @@
       <button type="button" class="gc-btn gc-btn--primary" [disabled]="!canGenerate" (click)="downloadMenuPdf()">
         {{ generating ? 'Generating…' : 'Download Menu PDF' }}
       </button>
+      @if (saveStatus === 'saved') {
+        <span class="gc-hint mb-save-status mb-save-status--ok">Saved to history</span>
+      } @else if (saveStatus === 'offline') {
+        <span class="gc-hint mb-save-status mb-save-status--warn">
+          PDF downloaded — couldn't save to history (is the backend running?)
+        </span>
+      }
     </div>
   </div>
 </section>

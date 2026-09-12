@@ -20,5 +20,11 @@ export const routes: Routes = [
       ),
     data: { animation: 'Invoice' }
   },
+  {
+    path: 'history',
+    loadComponent: () =>
+      import('./features/menu-history/menu-history.component').then((m) => m.MenuHistoryComponent),
+    data: { animation: 'History' }
+  },
   { path: '**', redirectTo: '' }
 ];

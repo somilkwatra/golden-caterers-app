@@ -1,0 +1,75 @@
+<section class="gc-page">
+  <p class="gc-eyebrow">Saved Menus</p>
+  <h1>History</h1>
+  <p class="mh-intro">
+    Menus you've generated and saved to the backend. Re-download a PDF anytime, or clear out old ones.
+  </p>
+
+  @if (loading) {
+    <div class="gc-card mh-state">
+      <p class="mh-state__text">Loading saved menus&hellip;</p>
+    </div>
+  } @else if (loadError) {
+    <div class="gc-card mh-state">
+      <p class="mh-state__text">Could not reach the server &mdash; make sure the backend is running.</p>
+      <p class="gc-hint">Saved menus will appear here once the backend and database are connected.</p>
+    </div>
+  } @else if (menus.length === 0) {
+    <div class="gc-card mh-state">
+      <p class="mh-state__text">No saved menus yet &mdash; build one on the Menu Builder page.</p>
+      <a routerLink="/menu" class="gc-btn gc-btn--primary">Go to Menu Builder</a>
+    </div>
+  } @else {
+    <div class="mh-grid">
+      @for (menu of menus; track menu._id; let i = $index) {
+        <div class="gc-card mh-card" [style.--i]="i" [@rowAnimation]>
+          <div class="mh-card__head">
+            <h2 class="mh-card__name">{{ menu.customerName }}</h2>
+            <span class="mh-card__date">{{ dateRange(menu) }}</span>
+          </div>
+          <p class="mh-card__venue">{{ menu.venue }}</p>
+          <p class="mh-card__summary">
+            <strong>{{ mealCount(menu) }}</strong> meal{{ mealCount(menu) === 1 ? '' : 's' }}
+            &middot;
+            <strong>{{ itemCount(menu) }}</strong> item{{ itemCount(menu) === 1 ? '' : 's' }}
+          </p>
+          <p class="mh-card__created gc-hint">Saved {{ createdAtReadable(menu) }}</p>
+
+          <div class="mh-card__actions">
+            <button
+              type="button"
+              class="gc-btn"
+              [disabled]="regeneratingId === menu._id"
+              (click)="redownload(menu)"
+            >
+              {{ regeneratingId === menu._id ? 'Generating…' : 'Download PDF Again' }}
+            </button>
+
+            @if (confirmingDeleteId === menu._id) {
+              <button
+                type="button"
+                class="gc-btn gc-btn--ghost mh-card__confirm"
+                [disabled]="deletingId === menu._id"
+                (click)="confirmDelete(menu._id)"
+              >
+                {{ deletingId === menu._id ? 'Deleting…' : 'Confirm Delete?' }}
+              </button>
+              <button
+                type="button"
+                class="gc-btn gc-btn--ghost"
+                [disabled]="deletingId === menu._id"
+                (click)="cancelDelete()"
+              >
+                Cancel
+              </button>
+            } @else {
+              <button type="button" class="gc-btn gc-btn--ghost mh-card__delete" (click)="requestDelete(menu._id)">
+                Delete
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

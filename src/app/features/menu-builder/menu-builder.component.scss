@@ -72,7 +72,7 @@
 
 .mb-meal__head {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr auto;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
   gap: 1rem;
   align-items: start;
   margin-bottom: 0.5rem;
@@ -153,11 +153,29 @@
 .mb-item-chips {
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: 0.5rem;
   margin-bottom: 0.75rem;
+  max-height: 11rem;
+  overflow-y: auto;
+  padding-right: 0.35rem;
 
   &:empty {
     margin-bottom: 0;
+    max-height: none;
+  }
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--gc-gold-dim);
+    border-radius: 999px;
   }
 }
 
@@ -296,4 +314,16 @@
   gap: 1rem;
   flex-wrap: wrap;
   justify-content: flex-end;
+}
+
+.mb-save-status {
+  white-space: nowrap;
+}
+
+.mb-save-status--ok {
+  color: var(--gc-success);
+}
+
+.mb-save-status--warn {
+  color: var(--gc-cream-muted);
 }
