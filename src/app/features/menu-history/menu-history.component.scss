@@ -1,0 +1,84 @@
+.mh-intro {
+  max-width: 42rem;
+  margin-bottom: 1.5rem;
+}
+
+.mh-state {
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.mh-state__text {
+  color: var(--gc-cream-dim);
+  margin-bottom: 1rem;
+}
+
+.mh-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.mh-card {
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.mh-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.mh-card__name {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.mh-card__date {
+  font-size: 0.82rem;
+  color: var(--gc-gold);
+  white-space: nowrap;
+}
+
+.mh-card__venue {
+  color: var(--gc-cream-dim);
+  margin: 0.2rem 0 0.6rem;
+}
+
+.mh-card__summary {
+  font-size: 0.92rem;
+  margin-bottom: 0.4rem;
+
+  strong {
+    color: var(--gc-gold-light);
+  }
+}
+
+.mh-card__created {
+  margin-bottom: 1.2rem;
+}
+
+.mh-card__actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.mh-card__delete:hover {
+  color: var(--gc-danger);
+  border-color: rgba(226, 104, 90, 0.4);
+}
+
+.mh-card__confirm {
+  color: var(--gc-danger);
+  border-color: rgba(226, 104, 90, 0.4);
+}
+
+.mh-card__confirm:hover {
+  background: rgba(226, 104, 90, 0.12);
+}
